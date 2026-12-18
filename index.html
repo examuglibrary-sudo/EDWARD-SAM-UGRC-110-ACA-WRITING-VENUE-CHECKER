@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edward Sam · Academic Writing I Venue Finder</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      background: #f5f7fb;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+      padding: 16px;
+    }
+    .card {
+      max-width: 860px;
+      width: 100%;
+      background: white;
+      border-radius: 32px;
+      box-shadow: 0 20px 40px -10px rgba(0, 20, 50, 0.15);
+      padding: 28px 28px 32px;
+      transition: all 0.2s;
+      margin: 16px 0;
+    }
+    h1 {
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: #0a1e3c;
+      margin-bottom: 2px;
+      line-height: 1.25;
+      text-transform: uppercase;
+    }
+    .subhead {
+      font-size: 0.95rem;
+      color: #4b5e7a;
+      border-left: 4px solid #2a6df4;
+      padding-left: 14px;
+      margin-bottom: 8px;
+      font-weight: 400;
+    }
+    .directive {
+      font-size: 0.85rem;
+      color: #5d7393;
+      margin-bottom: 24px;
+      padding-left: 18px;
+      font-style: italic;
+    }
+    .step {
+      background: #f0f4fe;
+      border-radius: 18px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+      border: 1px solid #d9e2f0;
+    }
+    .step-title {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      font-weight: 700;
+      color: #2a6df4;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .step-title span {
+      background: #2a6df4;
+      color: white;
+      border-radius: 40px;
+      width: 22px;
+      height: 22px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+    }
+    .radio-group {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .radio-option {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 500;
+      color: #0a1e3c;
+      cursor: pointer;
+    }
+    .radio-option input[type="radio"] {
+      width: 18px;
+      height: 18px;
+      accent-color: #2a6df4;
+      cursor: pointer;
+    }
+    .course-select, .id-input {
+      width: 100%;
+      padding: 14px 18px;
+      font-size: 1rem;
+      border: 1.5px solid #cfddee;
+      border-radius: 16px;
+      background: white;
+      transition: 0.15s;
+      outline: none;
+      font-weight: 500;
+      color: #0a1e3c;
+    }
+    .course-select:focus, .id-input:focus {
+      border-color: #2a6df4;
+      box-shadow: 0 0 0 4px rgba(42, 109, 244, 0.12);
+    }
+    .course-select:disabled, .id-input:disabled {
+      background: #f1f5fc;
+      color: #8a9bb5;
+      cursor: not-allowed;
+    }
+    .btn {
+      background: #2a6df4;
+      border: none;
+      border-radius: 40px;
+      padding: 16px 28px;
+      font-weight: 600;
+      font-size: 1.05rem;
+      color: white;
+      width: 100%;
+      cursor: pointer;
+      transition: 0.15s;
+      margin-top: 8px;
+      box-shadow: 0 8px 18px -6px rgba(42, 109, 244, 0.35);
+      letter-spacing: 0.3px;
+    }
+    .btn:hover:not(:disabled) {
+      background: #1a56e0;
+      transform: translateY(-1px);
+      box-shadow: 0 12px 22px -8px #2a6df4;
+    }
+    .btn:disabled {
+      background: #b7c9e6;
+      box-shadow: none;
+      cursor: not-allowed;
+      transform: none;
+    }
+    .result-area {
+      margin-top: 28px;
+      background: #ffffff;
+      border-radius: 22px;
+      padding: 20px 22px;
+      border: 1px solid #e2e9f5;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.02);
+    }
+    .result-placeholder {
+      color: #778aa5;
+      text-align: center;
+      font-size: 0.95rem;
+      padding: 12px 0;
+      font-style: italic;
+    }
+    .venue-card {
+      background: linear-gradient(145deg, #f0f6ff, #ffffff);
+      border-radius: 18px;
+      padding: 20px 22px;
+      border-left: 8px solid #2a6df4;
+    }
+    .venue-card h2 {
+      font-size: 1.4rem;
+      color: #0a1e3c;
+      margin-bottom: 6px;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+    .venue-card .exam-centre {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #2a6df4;
+      font-weight: 700;
+      margin-bottom: 12px;
+      border-bottom: 1px dashed #cbd9ec;
+      padding-bottom: 10px;
+    }
+    .detail-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px 20px;
+      margin-top: 14px;
+    }
+    .detail-item {
+      display: flex;
+      flex-direction: column;
+    }
+    .detail-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      font-weight: 700;
+      color: #5d7393;
+      margin-bottom: 2px;
+    }
+    .detail-value {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #0a1e3c;
+    }
+    .badge {
+      display: inline-block;
+      background: #e4edfe;
+      color: #1b4fbb;
+      border-radius: 40px;
+      padding: 6px 18px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-top: 12px;
+    }
+    .error-box {
+      background: #fff2f0;
+      border: 1px solid #ffc9c0;
+      color: #b02a1c;
+      border-radius: 16px;
+      padding: 16px 18px;
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+    .notice-box {
+      background: #fff8e1;
+      border: 1px solid #ffe082;
+      color: #7a5c00;
+      border-radius: 16px;
+      padding: 18px 20px;
+      font-weight: 500;
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+    .directions-box {
+      margin-top: 22px;
+      background: #f8faff;
+      border-radius: 18px;
+      padding: 20px 22px;
+      border: 1px solid #d9e2f0;
+    }
+    .directions-box h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #0a1e3c;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+    .directions-box .dir-item { margin-bottom: 14px; }
+    .directions-box .dir-item:last-child { margin-bottom: 0; }
+    .directions-box .dir-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-weight: 700;
+      color: #2a6df4;
+      margin-bottom: 3px;
+    }
+    .directions-box .dir-text {
+      font-size: 0.95rem;
+      color: #1e3350;
+      line-height: 1.5;
+    }
+    .directions-box .maps-link {
+      display: inline-block;
+      margin-top: 8px;
+      background: #2a6df4;
+      color: white;
+      padding: 8px 18px;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: 0.15s;
+    }
+    .directions-box .maps-link:hover { background: #1a56e0; }
+    .footer-note {
+      margin-top: 24px;
+      font-size: 0.75rem;
+      color: #8899b0;
+      text-align: center;
+      border-top: 1px solid #e2e9f5;
+      padding-top: 18px;
+    }
+    .footer-note strong { color: #4b5e7a; }
+    .advice-box {
+      margin-top: 22px;
+      background: #fffbeb;
+      border-radius: 18px;
+      padding: 18px 22px;
+      border: 1px solid #fde68a;
+    }
+    .advice-box h3 {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #92400e;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+    .advice-box ol {
+      margin-left: 18px;
+      font-size: 0.9rem;
+      color: #4b3a1a;
+      line-height: 1.6;
+    }
+    .advice-box ol li { margin-bottom: 4px; }
+    .whatsapp-cta {
+      margin-top: 24px;
+      background: #e4f7e8;
+      border-radius: 18px;
+      padding: 18px 22px;
+      border: 1px solid #b7e4c7;
+      text-align: center;
+    }
+    .whatsapp-cta p {
+      font-size: 0.95rem;
+      color: #1e4a2e;
+      margin-bottom: 12px;
+      font-weight: 500;
+    }
+    .whatsapp-cta .wa-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #25D366;
+      color: white;
+      padding: 12px 28px;
+      border-radius: 40px;
+      font-weight: 700;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: 0.15s;
+      box-shadow: 0 6px 16px -4px rgba(37, 211, 102, 0.5);
+    }
+    .whatsapp-cta .wa-btn:hover {
+      background: #1da851;
+      transform: translateY(-1px);
+      box-shadow: 0 10px 20px -6px #25D366;
+    }
+    .whatsapp-cta .wa-btn svg { width: 22px; height: 22px; fill: white; }
+    .time-badge {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 20px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-left: 6px;
+    }
+    .time-badge.morning { background: #fef3c7; color: #92400e; }
+    .time-badge.afternoon { background: #ffedd5; color: #9a3412; }
+    .time-badge.evening { background: #e0e7ff; color: #3730a3; }
+    .time-badge.night { background: #1e1b4b; color: #c7d2fe; }
+    @media (max-width: 500px) {
+      .detail-grid { grid-template-columns: 1fr; }
+      h1 { font-size: 1.3rem; }
+      .card { padding: 20px 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>EDWARD SAM – ACADEMIC WRITING I EXAMINATION CAMPUS VENUE FINDER – 19TH DECEMBER 2026</h1>
+    <div class="subhead">UGRC110 · City Campus, CHS & Main Campus · 19th December 2026</div>
+    <div class="directive">Use these directions to locate your examination venue. Google Maps can take you to the general area, but ask for the specific laboratory when you arrive.</div>
+
+    <!-- Step 1: Campus -->
+    <div class="step">
+      <div class="step-title"><span>1</span> Select campus / batch</div>
+      <div class="radio-group">
+        <label class="radio-option">
+          <input type="radio" name="campus" value="Main Campus" checked> Main Campus
+        </label>
+        <label class="radio-option">
+          <input type="radio" name="campus" value="City Campus"> City Campus
+        </label>
+        <label class="radio-option">
+          <input type="radio" name="campus" value="CHS"> CHS
+        </label>
+      </div>
+    </div>
+
+    <!-- Step 2: Course (fixed to UGRC110) -->
+    <div class="step">
+      <div class="step-title"><span>2</span> Course</div>
+      <select id="courseSelect" class="course-select">
+        <option value="UGRC110" selected>UGRC110 — ACADEMIC WRITING I</option>
+      </select>
+    </div>
+
+    <!-- Step 3: ID -->
+    <div class="step">
+      <div class="step-title"><span>3</span> Enter your student ID</div>
+      <input type="text" id="studentId" class="id-input" placeholder="e.g. 22451234" autocomplete="off">
+    </div>
+
+    <button id="findBtn" class="btn">🔍 Find my venue</button>
+
+    <!-- Result -->
+    <div id="resultArea" class="result-area">
+      <div class="result-placeholder">Venue details will appear here</div>
+    </div>
+
+    <!-- Examination Advice -->
+    <div class="advice-box">
+      <h3>📋 Important Examination Advice</h3>
+      <ol>
+        <li>Check your index number against the examination timetable to confirm your assigned venue.</li>
+        <li>Do not assume that everyone writing Academic Writing I will use the same laboratory.</li>
+        <li>Confirm the specific room: Lab 1, Lab 2, Lab 3, Lab 4A, Lab 4B, Knowledge Commons or IAC Training Lab.</li>
+        <li>If you get to the general location and cannot identify the laboratory, ask campus security or an examination official for assistance.</li>
+        <li>Arrive early enough to locate your venue before the examination begins.</li>
+      </ol>
+    </div>
+
+    <!-- WHATSAPP FOLLOW CTA -->
+    <div class="whatsapp-cta">
+      <p>📢 <strong>Stay informed!</strong> Follow my WhatsApp channel for more helpful tools, news alerts, and past questions.</p>
+      <a class="wa-btn" href="https://whatsapp.com/channel/0029VbD4pXz0lwgtrv1PML0O" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Follow EDWARD SAM UG INSIDER INFO
+      </a>
+    </div>
+
+    <div class="footer-note">
+      <strong>EDWARD SAM – THE CAMPUS EYE</strong><br>
+      We see. We investigate. We inform.
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      // --------------------------------------------------------------
+      // RAW DATA – UGRC110 rows (19/12/2026)
+      // --------------------------------------------------------------
+      const rawRows = [
+        // ---- 7:30 – City Campus ----
+        { examCentre: "COE/SCDE LAB CENTRE", hall: "School of Communication Studies", campus: "City Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "10908097-22018872", time: "7:30", date: "19/12/2026" },
+        { examCentre: "AKUAFO HALL LAB", hall: "Akuafo Hall Lab", campus: "City Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22020831-22379914", time: "7:30", date: "19/12/2026" },
+
+        // ---- 8:30 – City Campus ----
+        { examCentre: "UGITD/UGCS LAB CENTRE", hall: "UGITD Lab 3 - Main", campus: "City Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22382063-22537439", time: "8:30", date: "19/12/2026" },
+        { examCentre: "UGITD/UGCS LAB CENTRE", hall: "UGITD Lab 4A", campus: "City Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22537442-22539021", time: "8:30", date: "19/12/2026" },
+        { examCentre: "UGITD/UGCS LAB CENTRE", hall: "UGITD Lab 4B", campus: "City Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22539031-22540359", time: "8:30", date: "19/12/2026" },
+        { examCentre: "BALME LAB CENTRE", hall: "Balme-Knowledge Commons", campus: "City Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22540416-22545616", time: "8:30", date: "19/12/2026" },
+        { examCentre: "BALME LAB CENTRE", hall: "Balme-IAC Training Lab", campus: "City Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22545645-22547173", time: "8:30", date: "19/12/2026" },
+        { examCentre: "GIS LAB CENTRE", hall: "Dep't of Geography & Resource", campus: "City Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22547244-22549522", time: "8:30", date: "19/12/2026" },
+        { examCentre: "DEPT'T OF INFORMATION STUDIES LAB CENTRE", hall: "Dept. of Information Studies - Lab 1", campus: "City Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22549556-22550745", time: "8:30", date: "19/12/2026" },
+        { examCentre: "DEPT'T OF INFORMATION STUDIES LAB CENTRE", hall: "Dept. of Information Studies - Lab 2", campus: "City Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22550752-22551876", time: "8:30", date: "19/12/2026" },
+        { examCentre: "DEPT'T OF INFORMATION STUDIES LAB CENTRE", hall: "J. R. A ICT Centre Next to Kofi Dra Conf. Centre (Behind Psyc. Dept)", campus: "City Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22551930-22553301", time: "8:30", date: "19/12/2026" },
+        { examCentre: "COE/SCDE LAB CENTRE", hall: "CoE-SCDE Lab", campus: "City Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22553374-22554326", time: "8:30", date: "19/12/2026" },
+        { examCentre: "COE/SCDE LAB CENTRE", hall: "School of Communication Studies", campus: "City Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22554512-22555627", time: "8:30", date: "19/12/2026" },
+        { examCentre: "AKUAFO HALL LAB", hall: "Akuafo Hall Lab", campus: "City Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22555713-22557466", time: "8:30", date: "19/12/2026" },
+
+        // ---- 9:00 – City Campus ----
+        { examCentre: "UGITD/UGCS LAB CENTRE", hall: "UGITD Lab 3 - Main", campus: "City Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22557500-22563407", time: "9:00", date: "19/12/2026" },
+        { examCentre: "UGITD/UGCS LAB CENTRE", hall: "UGITD Lab 4A", campus: "City Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22563479-22565145", time: "9:00", date: "19/12/2026" },
+        { examCentre: "UGITD/UGCS LAB CENTRE", hall: "UGITD Lab 4B", campus: "City Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22565170-22566796", time: "9:00", date: "19/12/2026" },
+        { examCentre: "BALME LAB CENTRE", hall: "Balme-Knowledge Commons", campus: "City Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22566798-22573643", time: "9:00", date: "19/12/2026" },
+        { examCentre: "BALME LAB CENTRE", hall: "Balme-IAC Training Lab", campus: "City Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22573687-22575820", time: "9:00", date: "19/12/2026" },
+        { examCentre: "GIS LAB CENTRE", hall: "Dep't of Geography & Resource", campus: "City Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22575852-22578433", time: "9:00", date: "19/12/2026" },
+        { examCentre: "DEPT'T OF INFORMATION STUDIES LAB CENTRE", hall: "Dept. of Information Studies - Lab 1", campus: "City Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22578434-22579136", time: "9:00", date: "19/12/2026" },
+        { examCentre: "DEPT'T OF INFORMATION STUDIES LAB CENTRE", hall: "Dept. of Information Studies - Lab 2", campus: "City Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22579145-22579880", time: "9:00", date: "19/12/2026" },
+        { examCentre: "DEPT'T OF INFORMATION STUDIES LAB CENTRE", hall: "J. R. A ICT Centre Next to Kofi Dra Conf. Centre (Behind Psyc. Dept)", campus: "City Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22579888-22580691", time: "9:00", date: "19/12/2026" },
+        { examCentre: "COE/SCDE LAB CENTRE", hall: "CoE-SCDE Lab", campus: "City Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22580698-22581621", time: "9:00", date: "19/12/2026" },
+        { examCentre: "COE/SCDE LAB CENTRE", hall: "School of Communication Studies", campus: "City Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22581634-22582073", time: "9:00", date: "19/12/2026" },
+        { examCentre: "AKUAFO HALL LAB", hall: "Akuafo Hall Lab", campus: "City Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22582080-22582954", time: "9:00", date: "19/12/2026" },
+
+        // ---- 9:30 – City Campus ----
+        { examCentre: "UGITD/UGCS LAB CENTRE", hall: "UGITD Lab 3 - Main", campus: "City Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22582956-22590850", time: "9:30", date: "19/12/2026" },
+
+        // ---- 9:30 – CHS ----
+        { examCentre: "UGITD/UGCS LAB CENTRE", hall: "UGITD Lab 3 - Main", campus: "CHS", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "11124751-22525261", time: "9:30", date: "19/12/2026" },
+        { examCentre: "UGITD/UGCS LAB CENTRE", hall: "UGITD Lab 4A", campus: "CHS", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22525269-22525625", time: "9:30", date: "19/12/2026" },
+        { examCentre: "UGITD/UGCS LAB CENTRE", hall: "UGITD Lab 4B", campus: "CHS", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22525630-22525932", time: "9:30", date: "19/12/2026" },
+        { examCentre: "BALME LAB CENTRE", hall: "Balme-Knowledge Commons", campus: "CHS", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22525934-22527633", time: "9:30", date: "19/12/2026" },
+        { examCentre: "BALME LAB CENTRE", hall: "Balme-IAC Training Lab", campus: "CHS", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22527638-22528123", time: "9:30", date: "19/12/2026" },
+        { examCentre: "GIS LAB CENTRE", hall: "Dep't of Geography & Resource", campus: "CHS", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22528162-22529102", time: "9:30", date: "19/12/2026" },
+        { examCentre: "DEPT'T OF INFORMATION STUDIES LAB CENTRE", hall: "Dept. of Information Studies - Lab 1", campus: "CHS", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22529113-22529385", time: "9:30", date: "19/12/2026" },
+        { examCentre: "DEPT'T OF INFORMATION STUDIES LAB CENTRE", hall: "Dept. of Information Studies - Lab 2", campus: "CHS", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22529389-22529653", time: "9:30", date: "19/12/2026" },
+        { examCentre: "DEPT'T OF INFORMATION STUDIES LAB CENTRE", hall: "J. R. A ICT Centre Next to Kofi Dra Conf. Centre (Behind Psyc. Dept)", campus: "CHS", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22529657-22530023", time: "9:30", date: "19/12/2026" },
+        { examCentre: "COE/SCDE LAB CENTRE", hall: "CoE-SCDE Lab", campus: "CHS", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22530025-22530376", time: "9:30", date: "19/12/2026" },
+        { examCentre: "COE/SCDE LAB CENTRE", hall: "School of Communication Studies", campus: "CHS", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22530381-22530926", time: "9:30", date: "19/12/2026" },
+        { examCentre: "AKUAFO HALL LAB", hall: "Akuafo Hall Lab", campus: "CHS", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22530938-22531231", time: "9:30", date: "19/12/2026" },
+
+        // ---- 10:00 – CHS ----
+        { examCentre: "UGITD/UGCS LAB CENTRE", hall: "UGITD Lab 3 - Main", campus: "CHS", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22531234-22532551", time: "10:00", date: "19/12/2026" },
+        { examCentre: "UGITD/UGCS LAB CENTRE", hall: "UGITD Lab 4A", campus: "CHS", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22532553-22532799", time: "10:00", date: "19/12/2026" },
+        { examCentre: "UGITD/UGCS LAB CENTRE", hall: "UGITD Lab 4B", campus: "CHS", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22532808-22533237", time: "10:00", date: "19/12/2026" },
+        { examCentre: "BALME LAB CENTRE", hall: "Balme-Knowledge Commons", campus: "CHS", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22533264-22534639", time: "10:00", date: "19/12/2026" },
+        { examCentre: "BALME LAB CENTRE", hall: "Balme-IAC Training Lab", campus: "CHS", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22534658-22535092", time: "10:00", date: "19/12/2026" },
+        { examCentre: "GIS LAB CENTRE", hall: "Dep't of Geography & Resource", campus: "CHS", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22535100-22592323", time: "10:00", date: "19/12/2026" },
+
+        // ---- 10:00 – Main Campus ----
+        { examCentre: "DEPT'T OF INFORMATION STUDIES LAB CENTRE", hall: "Dept. of Information Studies - Lab 1", campus: "Main Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "10686161-11038892", time: "10:00", date: "19/12/2026" },
+        { examCentre: "DEPT'T OF INFORMATION STUDIES LAB CENTRE", hall: "Dept. of Information Studies - Lab 2", campus: "Main Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "11073714-11298024", time: "10:00", date: "19/12/2026" },
+        { examCentre: "DEPT'T OF INFORMATION STUDIES LAB CENTRE", hall: "J. R. A ICT Centre Next to Kofi Dra Conf. Centre (Behind Psyc. Dept)", campus: "Main Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "11311004-22043811", time: "10:00", date: "19/12/2026" },
+        { examCentre: "COE/SCDE LAB CENTRE", hall: "CoE-SCDE Lab", campus: "Main Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22046391-22143131", time: "10:00", date: "19/12/2026" },
+        { examCentre: "COE/SCDE LAB CENTRE", hall: "School of Communication Studies", campus: "Main Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22146519-22272083", time: "10:00", date: "19/12/2026" },
+        { examCentre: "AKUAFO HALL LAB", hall: "Akuafo Hall Lab", campus: "Main Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22272472-22340380", time: "10:00", date: "19/12/2026" },
+
+        // ---- 10:30 – Main Campus ----
+        { examCentre: "UGITD/UGCS LAB CENTRE", hall: "UGITD Lab 3 - Main", campus: "Main Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22345252-22525389", time: "10:30", date: "19/12/2026" },
+        { examCentre: "UGITD/UGCS LAB CENTRE", hall: "UGITD Lab 4A", campus: "Main Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22525413-22526305", time: "10:30", date: "19/12/2026" },
+        { examCentre: "UGITD/UGCS LAB CENTRE", hall: "UGITD Lab 4B", campus: "Main Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22526377-22527548", time: "10:30", date: "19/12/2026" },
+        { examCentre: "BALME LAB CENTRE", hall: "Balme-Knowledge Commons", campus: "Main Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22527588-22530446", time: "10:30", date: "19/12/2026" },
+        { examCentre: "BALME LAB CENTRE", hall: "Balme-IAC Training Lab", campus: "Main Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22530469-22531143", time: "10:30", date: "19/12/2026" },
+        { examCentre: "GIS LAB CENTRE", hall: "Dep't of Geography & Resource", campus: "Main Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22531194-22532775", time: "10:30", date: "19/12/2026" },
+        { examCentre: "DEPT'T OF INFORMATION STUDIES LAB CENTRE", hall: "Dept. of Information Studies - Lab 1", campus: "Main Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22532821-22533197", time: "10:30", date: "19/12/2026" },
+        { examCentre: "DEPT'T OF INFORMATION STUDIES LAB CENTRE", hall: "Dept. of Information Studies - Lab 2", campus: "Main Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22533214-22533592", time: "10:30", date: "19/12/2026" },
+        { examCentre: "DEPT'T OF INFORMATION STUDIES LAB CENTRE", hall: "J. R. A ICT Centre Next to Kofi Dra Conf. Centre (Behind Psyc. Dept)", campus: "Main Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22533610-22534040", time: "10:30", date: "19/12/2026" },
+        { examCentre: "COE/SCDE LAB CENTRE", hall: "CoE-SCDE Lab", campus: "Main Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22534081-22534494", time: "10:30", date: "19/12/2026" },
+        { examCentre: "COE/SCDE LAB CENTRE", hall: "School of Communication Studies", campus: "Main Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22534511-22534983", time: "10:30", date: "19/12/2026" },
+        { examCentre: "AKUAFO HALL LAB", hall: "Akuafo Hall Lab", campus: "Main Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22534993-22536063", time: "10:30", date: "19/12/2026" },
+
+        // ---- 11:00 – Main Campus ----
+        { examCentre: "UGITD/UGCS LAB CENTRE", hall: "UGITD Lab 3 - Main", campus: "Main Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22536074-22537486", time: "11:00", date: "19/12/2026" },
+        { examCentre: "UGITD/UGCS LAB CENTRE", hall: "UGITD Lab 4A", campus: "Main Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22537504-22537996", time: "11:00", date: "19/12/2026" },
+        { examCentre: "UGITD/UGCS LAB CENTRE", hall: "UGITD Lab 4B", campus: "Main Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22538015-22538313", time: "11:00", date: "19/12/2026" },
+        { examCentre: "BALME LAB CENTRE", hall: "Balme-Knowledge Commons", campus: "Main Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22538344-22539758", time: "11:00", date: "19/12/2026" },
+        { examCentre: "BALME LAB CENTRE", hall: "Balme-IAC Training Lab", campus: "Main Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22539790-22540124", time: "11:00", date: "19/12/2026" },
+        { examCentre: "GIS LAB CENTRE", hall: "Dep't of Geography & Resource", campus: "Main Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22540140-22540776", time: "11:00", date: "19/12/2026" },
+        { examCentre: "DEPT'T OF INFORMATION STUDIES LAB CENTRE", hall: "Dept. of Information Studies - Lab 1", campus: "Main Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22540777-22541068", time: "11:00", date: "19/12/2026" },
+        { examCentre: "DEPT'T OF INFORMATION STUDIES LAB CENTRE", hall: "Dept. of Information Studies - Lab 2", campus: "Main Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22541075-22541272", time: "11:00", date: "19/12/2026" },
+        { examCentre: "DEPT'T OF INFORMATION STUDIES LAB CENTRE", hall: "J. R. A ICT Centre Next to Kofi Dra Conf. Centre (Behind Psyc. Dept)", campus: "Main Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22541287-22541590", time: "11:00", date: "19/12/2026" },
+        { examCentre: "COE/SCDE LAB CENTRE", hall: "CoE-SCDE Lab", campus: "Main Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22541612-22541861", time: "11:00", date: "19/12/2026" },
+        { examCentre: "COE/SCDE LAB CENTRE", hall: "School of Communication Studies", campus: "Main Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22541863-22542187", time: "11:00", date: "19/12/2026" },
+        { examCentre: "AKUAFO HALL LAB", hall: "Akuafo Hall Lab", campus: "Main Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22542189-22542582", time: "11:00", date: "19/12/2026" },
+
+        // ---- 11:30 – Main Campus ----
+        { examCentre: "UGITD/UGCS LAB CENTRE", hall: "UGITD Lab 3 - Main", campus: "Main Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22542583-22544148", time: "11:30", date: "19/12/2026" },
+        { examCentre: "UGITD/UGCS LAB CENTRE", hall: "UGITD Lab 4A", campus: "Main Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22544149-22544501", time: "11:30", date: "19/12/2026" },
+        { examCentre: "UGITD/UGCS LAB CENTRE", hall: "UGITD Lab 4B", campus: "Main Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22544532-22545019", time: "11:30", date: "19/12/2026" },
+        { examCentre: "BALME LAB CENTRE", hall: "Balme-Knowledge Commons", campus: "Main Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22545020-22546436", time: "11:30", date: "19/12/2026" },
+        { examCentre: "BALME LAB CENTRE", hall: "Balme-IAC Training Lab", campus: "Main Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22546440-22546866", time: "11:30", date: "19/12/2026" },
+        { examCentre: "GIS LAB CENTRE", hall: "Dep't of Geography & Resource", campus: "Main Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22546867-22547470", time: "11:30", date: "19/12/2026" },
+        { examCentre: "DEPT'T OF INFORMATION STUDIES LAB CENTRE", hall: "Dept. of Information Studies - Lab 1", campus: "Main Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22547480-22547619", time: "11:30", date: "19/12/2026" },
+        { examCentre: "DEPT'T OF INFORMATION STUDIES LAB CENTRE", hall: "Dept. of Information Studies - Lab 2", campus: "Main Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22547625-22547906", time: "11:30", date: "19/12/2026" },
+        { examCentre: "DEPT'T OF INFORMATION STUDIES LAB CENTRE", hall: "J. R. A ICT Centre Next to Kofi Dra Conf. Centre (Behind Psyc. Dept)", campus: "Main Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22547910-22548091", time: "11:30", date: "19/12/2026" },
+        { examCentre: "COE/SCDE LAB CENTRE", hall: "CoE-SCDE Lab", campus: "Main Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22548123-22548378", time: "11:30", date: "19/12/2026" },
+        { examCentre: "COE/SCDE LAB CENTRE", hall: "School of Communication Studies", campus: "Main Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22548395-22548655", time: "11:30", date: "19/12/2026" },
+        { examCentre: "AKUAFO HALL LAB", hall: "Akuafo Hall Lab", campus: "Main Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22548666-22548914", time: "11:30", date: "19/12/2026" },
+
+        // ---- 12:00 – Main Campus ----
+        { examCentre: "UGITD/UGCS LAB CENTRE", hall: "UGITD Lab 3 - Main", campus: "Main Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22548922-22550223", time: "12:00", date: "19/12/2026" },
+        { examCentre: "UGITD/UGCS LAB CENTRE", hall: "UGITD Lab 4A", campus: "Main Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22550235-22550546", time: "12:00", date: "19/12/2026" },
+        { examCentre: "UGITD/UGCS LAB CENTRE", hall: "UGITD Lab 4B", campus: "Main Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22550552-22550980", time: "12:00", date: "19/12/2026" },
+        { examCentre: "BALME LAB CENTRE", hall: "Balme-Knowledge Commons", campus: "Main Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22550999-22552362", time: "12:00", date: "19/12/2026" },
+        { examCentre: "BALME LAB CENTRE", hall: "Balme-IAC Training Lab", campus: "Main Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22552374-22552692", time: "12:00", date: "19/12/2026" },
+        { examCentre: "GIS LAB CENTRE", hall: "Dep't of Geography & Resource", campus: "Main Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22552724-22553429", time: "12:00", date: "19/12/2026" },
+        { examCentre: "DEPT'T OF INFORMATION STUDIES LAB CENTRE", hall: "Dept. of Information Studies - Lab 1", campus: "Main Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22553436-22553690", time: "12:00", date: "19/12/2026" },
+        { examCentre: "DEPT'T OF INFORMATION STUDIES LAB CENTRE", hall: "Dept. of Information Studies - Lab 2", campus: "Main Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22553692-22553937", time: "12:00", date: "19/12/2026" },
+        { examCentre: "DEPT'T OF INFORMATION STUDIES LAB CENTRE", hall: "J. R. A ICT Centre Next to Kofi Dra Conf. Centre (Behind Psyc. Dept)", campus: "Main Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22553939-22554243", time: "12:00", date: "19/12/2026" },
+        { examCentre: "COE/SCDE LAB CENTRE", hall: "CoE-SCDE Lab", campus: "Main Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22554254-22554422", time: "12:00", date: "19/12/2026" },
+        { examCentre: "COE/SCDE LAB CENTRE", hall: "School of Communication Studies", campus: "Main Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22554428-22554669", time: "12:00", date: "19/12/2026" },
+        { examCentre: "AKUAFO HALL LAB", hall: "Akuafo Hall Lab", campus: "Main Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22554675-22554988", time: "12:00", date: "19/12/2026" },
+
+        // ---- 12:30 – Main Campus ----
+        { examCentre: "UGITD/UGCS LAB CENTRE", hall: "UGITD Lab 3 - Main", campus: "Main Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22555005-22556469", time: "12:30", date: "19/12/2026" },
+        { examCentre: "UGITD/UGCS LAB CENTRE", hall: "UGITD Lab 4A", campus: "Main Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22556553-22556923", time: "12:30", date: "19/12/2026" },
+        { examCentre: "UGITD/UGCS LAB CENTRE", hall: "UGITD Lab 4B", campus: "Main Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22556926-22557325", time: "12:30", date: "19/12/2026" },
+        { examCentre: "BALME LAB CENTRE", hall: "Balme-Knowledge Commons", campus: "Main Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22557331-22558756", time: "12:30", date: "19/12/2026" },
+        { examCentre: "BALME LAB CENTRE", hall: "Balme-IAC Training Lab", campus: "Main Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22558767-22559085", time: "12:30", date: "19/12/2026" },
+        { examCentre: "GIS LAB CENTRE", hall: "Dep't of Geography & Resource", campus: "Main Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22559086-22559809", time: "12:30", date: "19/12/2026" },
+        { examCentre: "DEPT'T OF INFORMATION STUDIES LAB CENTRE", hall: "Dept. of Information Studies - Lab 1", campus: "Main Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22559820-22559979", time: "12:30", date: "19/12/2026" },
+        { examCentre: "DEPT'T OF INFORMATION STUDIES LAB CENTRE", hall: "Dept. of Information Studies - Lab 2", campus: "Main Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22559980-22560171", time: "12:30", date: "19/12/2026" },
+        { examCentre: "DEPT'T OF INFORMATION STUDIES LAB CENTRE", hall: "J. R. A ICT Centre Next to Kofi Dra Conf. Centre (Behind Psyc. Dept)", campus: "Main Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22560173-22560550", time: "12:30", date: "19/12/2026" },
+        { examCentre: "COE/SCDE LAB CENTRE", hall: "CoE-SCDE Lab", campus: "Main Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22560551-22560825", time: "12:30", date: "19/12/2026" },
+        { examCentre: "COE/SCDE LAB CENTRE", hall: "School of Communication Studies", campus: "Main Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22560837-22561084", time: "12:30", date: "19/12/2026" },
+        { examCentre: "AKUAFO HALL LAB", hall: "Akuafo Hall Lab", campus: "Main Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22561090-22561460", time: "12:30", date: "19/12/2026" },
+
+        // ---- 13:00 – Main Campus ----
+        { examCentre: "UGITD/UGCS LAB CENTRE", hall: "UGITD Lab 3 - Main", campus: "Main Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22561487-22562975", time: "13:00", date: "19/12/2026" },
+        { examCentre: "UGITD/UGCS LAB CENTRE", hall: "UGITD Lab 4A", campus: "Main Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22562976-22563497", time: "13:00", date: "19/12/2026" },
+        { examCentre: "UGITD/UGCS LAB CENTRE", hall: "UGITD Lab 4B", campus: "Main Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22563505-22563917", time: "13:00", date: "19/12/2026" },
+        { examCentre: "BALME LAB CENTRE", hall: "Balme-Knowledge Commons", campus: "Main Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22563919-22565756", time: "13:00", date: "19/12/2026" },
+        { examCentre: "BALME LAB CENTRE", hall: "Balme-IAC Training Lab", campus: "Main Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22565763-22566108", time: "13:00", date: "19/12/2026" },
+        { examCentre: "GIS LAB CENTRE", hall: "Dep't of Geography & Resource", campus: "Main Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22566116-22566696", time: "13:00", date: "19/12/2026" },
+        { examCentre: "DEPT'T OF INFORMATION STUDIES LAB CENTRE", hall: "Dept. of Information Studies - Lab 1", campus: "Main Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22566705-22566933", time: "13:00", date: "19/12/2026" },
+        { examCentre: "DEPT'T OF INFORMATION STUDIES LAB CENTRE", hall: "Dept. of Information Studies - Lab 2", campus: "Main Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22566941-22567227", time: "13:00", date: "19/12/2026" },
+        { examCentre: "DEPT'T OF INFORMATION STUDIES LAB CENTRE", hall: "J. R. A ICT Centre Next to Kofi Dra Conf. Centre (Behind Psyc. Dept)", campus: "Main Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22567228-22567578", time: "13:00", date: "19/12/2026" },
+        { examCentre: "COE/SCDE LAB CENTRE", hall: "CoE-SCDE Lab", campus: "Main Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22567601-22567965", time: "13:00", date: "19/12/2026" },
+        { examCentre: "COE/SCDE LAB CENTRE", hall: "School of Communication Studies", campus: "Main Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22567973-22568129", time: "13:00", date: "19/12/2026" },
+        { examCentre: "AKUAFO HALL LAB", hall: "Akuafo Hall Lab", campus: "Main Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22568130-22568401", time: "13:00", date: "19/12/2026" },
+
+        // ---- 13:30 – Main Campus ----
+        { examCentre: "UGITD/UGCS LAB CENTRE", hall: "UGITD Lab 3 - Main", campus: "Main Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22568411-22569904", time: "13:30", date: "19/12/2026" },
+        { examCentre: "UGITD/UGCS LAB CENTRE", hall: "UGITD Lab 4A", campus: "Main Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22569909-22570380", time: "13:30", date: "19/12/2026" },
+        { examCentre: "UGITD/UGCS LAB CENTRE", hall: "UGITD Lab 4B", campus: "Main Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22570389-22570954", time: "13:30", date: "19/12/2026" },
+        { examCentre: "BALME LAB CENTRE", hall: "Balme-Knowledge Commons", campus: "Main Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22570976-22572426", time: "13:30", date: "19/12/2026" },
+        { examCentre: "BALME LAB CENTRE", hall: "Balme-IAC Training Lab", campus: "Main Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22572434-22572763", time: "13:30", date: "19/12/2026" },
+        { examCentre: "GIS LAB CENTRE", hall: "Dep't of Geography & Resource", campus: "Main Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22572764-22573197", time: "13:30", date: "19/12/2026" },
+        { examCentre: "DEPT'T OF INFORMATION STUDIES LAB CENTRE", hall: "Dept. of Information Studies - Lab 1", campus: "Main Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22573200-22573511", time: "13:30", date: "19/12/2026" },
+        { examCentre: "DEPT'T OF INFORMATION STUDIES LAB CENTRE", hall: "Dept. of Information Studies - Lab 2", campus: "Main Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22573516-22573784", time: "13:30", date: "19/12/2026" },
+        { examCentre: "DEPT'T OF INFORMATION STUDIES LAB CENTRE", hall: "J. R. A ICT Centre Next to Kofi Dra Conf. Centre (Behind Psyc. Dept)", campus: "Main Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22573789-22574013", time: "13:30", date: "19/12/2026" },
+        { examCentre: "COE/SCDE LAB CENTRE", hall: "CoE-SCDE Lab", campus: "Main Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22574031-22574233", time: "13:30", date: "19/12/2026" },
+        { examCentre: "COE/SCDE LAB CENTRE", hall: "School of Communication Studies", campus: "Main Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22574262-22574506", time: "13:30", date: "19/12/2026" },
+        { examCentre: "AKUAFO HALL LAB", hall: "Akuafo Hall Lab", campus: "Main Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22574521-22574900", time: "13:30", date: "19/12/2026" },
+
+        // ---- 14:00 – Main Campus ----
+        { examCentre: "UGITD/UGCS LAB CENTRE", hall: "UGITD Lab 3 - Main", campus: "Main Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22574908-22576898", time: "14:00", date: "19/12/2026" },
+        { examCentre: "UGITD/UGCS LAB CENTRE", hall: "UGITD Lab 4A", campus: "Main Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22576900-22577307", time: "14:00", date: "19/12/2026" },
+        { examCentre: "UGITD/UGCS LAB CENTRE", hall: "UGITD Lab 4B", campus: "Main Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22577317-22577798", time: "14:00", date: "19/12/2026" },
+        { examCentre: "BALME LAB CENTRE", hall: "Balme-Knowledge Commons", campus: "Main Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22577806-22578742", time: "14:00", date: "19/12/2026" },
+        { examCentre: "BALME LAB CENTRE", hall: "Balme-IAC Training Lab", campus: "Main Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22578765-22579052", time: "14:00", date: "19/12/2026" },
+        { examCentre: "GIS LAB CENTRE", hall: "Dep't of Geography & Resource", campus: "Main Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22579086-22579492", time: "14:00", date: "19/12/2026" },
+        { examCentre: "DEPT'T OF INFORMATION STUDIES LAB CENTRE", hall: "Dept. of Information Studies - Lab 1", campus: "Main Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22579493-22579650", time: "14:00", date: "19/12/2026" },
+        { examCentre: "DEPT'T OF INFORMATION STUDIES LAB CENTRE", hall: "Dept. of Information Studies - Lab 2", campus: "Main Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22579681-22579826", time: "14:00", date: "19/12/2026" },
+        { examCentre: "DEPT'T OF INFORMATION STUDIES LAB CENTRE", hall: "J. R. A ICT Centre Next to Kofi Dra Conf. Centre (Behind Psyc. Dept)", campus: "Main Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22579827-22580033", time: "14:00", date: "19/12/2026" },
+        { examCentre: "COE/SCDE LAB CENTRE", hall: "CoE-SCDE Lab", campus: "Main Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22580052-22580121", time: "14:00", date: "19/12/2026" },
+        { examCentre: "COE/SCDE LAB CENTRE", hall: "School of Communication Studies", campus: "Main Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22580122-22580289", time: "14:00", date: "19/12/2026" },
+        { examCentre: "AKUAFO HALL LAB", hall: "Akuafo Hall Lab", campus: "Main Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22580306-22580652", time: "14:00", date: "19/12/2026" },
+
+        // ---- 14:30 – Main Campus ----
+        { examCentre: "UGITD/UGCS LAB CENTRE", hall: "UGITD Lab 3 - Main", campus: "Main Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22580666-22581304", time: "14:30", date: "19/12/2026" },
+        { examCentre: "UGITD/UGCS LAB CENTRE", hall: "UGITD Lab 4A", campus: "Main Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22581315-22581949", time: "14:30", date: "19/12/2026" },
+        { examCentre: "UGITD/UGCS LAB CENTRE", hall: "UGITD Lab 4B", campus: "Main Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22581952-22582232", time: "14:30", date: "19/12/2026" },
+        { examCentre: "BALME LAB CENTRE", hall: "Balme-Knowledge Commons", campus: "Main Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22582244-22583042", time: "14:30", date: "19/12/2026" },
+        { examCentre: "BALME LAB CENTRE", hall: "Balme-IAC Training Lab", campus: "Main Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22583045-22583290", time: "14:30", date: "19/12/2026" },
+        { examCentre: "GIS LAB CENTRE", hall: "Dep't of Geography & Resource", campus: "Main Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22583301-22583627", time: "14:30", date: "19/12/2026" },
+        { examCentre: "DEPT'T OF INFORMATION STUDIES LAB CENTRE", hall: "Dept. of Information Studies - Lab 1", campus: "Main Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22583637-22583776", time: "14:30", date: "19/12/2026" },
+        { examCentre: "DEPT'T OF INFORMATION STUDIES LAB CENTRE", hall: "Dept. of Information Studies - Lab 2", campus: "Main Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22583781-22583940", time: "14:30", date: "19/12/2026" },
+        { examCentre: "DEPT'T OF INFORMATION STUDIES LAB CENTRE", hall: "J. R. A ICT Centre Next to Kofi Dra Conf. Centre (Behind Psyc. Dept)", campus: "Main Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22583941-22584125", time: "14:30", date: "19/12/2026" },
+        { examCentre: "COE/SCDE LAB CENTRE", hall: "CoE-SCDE Lab", campus: "Main Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22584129-22584217", time: "14:30", date: "19/12/2026" },
+        { examCentre: "COE/SCDE LAB CENTRE", hall: "School of Communication Studies", campus: "Main Campus", code: "UGRC110", title: "ACADEMIC WRITING I", indexRange: "22584219-22590353", time: "14:30", date: "19/12/2026" }
+      ];
+
+      // --------------------------------------------------------------
+      // Directions database
+      // --------------------------------------------------------------
+      const directionsDB = {
+        "UGITD/UGCS LAB CENTRE": {
+          rooms: "UGITD Lab 3 – Main, UGITD Lab 4A and UGITD Lab 4B.",
+          location: "University of Ghana Computing Systems (UGCS) / IT Directorate area.",
+          howToFind: "Locate Balme Library. The UGCS area is on the left side of Balme Library, behind the Department of Economics Conference Facility. Ask for the UGITD/UGCS Lab Centre.",
+          mapsLink: "https://www.google.com/maps/search/?api=1&query=University+of+Ghana+Computing+Systems+UGCS+Legon"
+        },
+        "BALME LAB CENTRE": {
+          rooms: "Balme – Knowledge Commons and Balme – IAC Training Lab.",
+          location: "Inside Balme Library.",
+          howToFind: "Locate Balme Library around University Square and its ornamental fountain. Enter the library and ask for Knowledge Commons or the IAC Training Lab. The IAC is in the West Wing.",
+          important: "Knowledge Commons and IAC Training Lab are separate examination rooms.",
+          mapsLink: "https://www.google.com/maps/search/?api=1&query=Balme+Library+University+of+Ghana"
+        },
+        "GIS LAB CENTRE": {
+          rooms: "Dep't of Geography & Resource Lab.",
+          location: "Department of Geography and Resource Development, University of Ghana.",
+          howToFind: "Navigate to the Department of Geography and Resource Development. Ask for the GIS Computer Lab.",
+          mapsLink: "https://www.google.com/maps/search/?api=1&query=Department+of+Geography+and+Resource+Development+University+of+Ghana"
+        },
+        "DEPT'T OF INFORMATION STUDIES LAB CENTRE": {
+          rooms: "Department of Information Studies – Lab 1 and Lab 2.",
+          location: "Department of Information Studies, University of Ghana.",
+          howToFind: "Navigate to the Department of Information Studies. It is in the same general campus area as the Psychology and Political Science departments. When you arrive, ask for Lab 1 or Lab 2.",
+          important: "Do not confuse these laboratories with the UGCS Lab Centre.",
+          mapsLink: "https://www.google.com/maps/search/?api=1&query=Department+of+Information+Studies+University+of+Ghana"
+        },
+        "COE/SCDE LAB CENTRE": {
+          rooms: "CoE-SCDE Lab and School of Communication Studies.",
+          location: "College of Education area, close to the University of Ghana Main Gate.",
+          howToFind: "As you enter the Main Gate from outside, look to your right-hand side. The College of Education is in that area. Ask for the CoE-SCDE Computer Lab.",
+          important: "The School of Communication Studies is a separate venue from the CoE-SCDE Lab.",
+          mapsLink: "https://www.google.com/maps/search/?api=1&query=College+of+Education+University+of+Ghana+Legon"
+        },
+        "AKUAFO HALL LAB": {
+          rooms: "Akuafo Hall Lab.",
+          location: "Inside Akuafo Hall, University of Ghana.",
+          howToFind: "Navigate to Akuafo Hall along J.B. Danquah Avenue. Once inside the hall, ask for the computer laboratory.",
+          mapsLink: "https://www.google.com/maps/search/?api=1&query=Akuafo+Hall+University+of+Ghana"
+        }
+      };
+
+      const jraDirections = {
+        rooms: "J.R.A ICT Centre.",
+        location: "Next to Kofi Drah Conference Centre, behind the Psychology Department.",
+        howToFind: "Locate Kofi Drah Conference Centre and look for the J.R.A ICT Centre beside it. You can also ask for the Psychology Department as a reference point.",
+        mapsLink: "https://www.google.com/maps/search/?api=1&query=Kofi+Drah+Conference+Centre+University+of+Ghana"
+      };
+
+      const socDirections = {
+        rooms: "School of Communication Studies.",
+        location: "University of Ghana, near the Main Gate side of campus.",
+        howToFind: "Navigate to the School of Communication Studies and ask for the examination computer laboratory.",
+        important: "This is a separate venue from the CoE-SCDE Lab.",
+        mapsLink: "https://www.google.com/maps/search/?api=1&query=School+of+Communication+Studies+University+of+Ghana"
+      };
+
+      // --------------------------------------------------------------
+      // Format time with explicit period label
+      // --------------------------------------------------------------
+      function formatTime(timeStr) {
+        if (!timeStr) return { display: '', period: '', periodClass: '' };
+        let clean = timeStr.trim().replace(/:00$/, '');
+        if (/am|pm/i.test(clean)) {
+          clean = clean.replace(/\s*(am|pm)/i, '').trim();
+        }
+        const parts = clean.split(':');
+        if (parts.length < 2) return { display: timeStr, period: '', periodClass: '' };
+        let hour = parseInt(parts[0], 10);
+        let minute = parts[1] || '00';
+        if (isNaN(hour)) return { display: timeStr, period: '', periodClass: '' };
+        const ampm = hour >= 12 ? 'PM' : 'AM';
+        let hour12 = hour % 12;
+        if (hour12 === 0) hour12 = 12;
+        minute = minute.padStart(2, '0');
+        const display = `${hour12}:${minute} ${ampm}`;
+
+        let period = '';
+        let periodClass = '';
+        if (ampm === 'AM') {
+          if (hour < 5) { period = 'Night'; periodClass = 'night'; }
+          else { period = 'Morning'; periodClass = 'morning'; }
+        } else {
+          if (hour === 12) { period = 'Afternoon'; periodClass = 'afternoon'; }
+          else if (hour < 17) { period = 'Afternoon'; periodClass = 'afternoon'; }
+          else if (hour < 20) { period = 'Evening'; periodClass = 'evening'; }
+          else { period = 'Night'; periodClass = 'night'; }
+        }
+        return { display, period, periodClass };
+      }
+
+      function formatDate(dateStr) {
+        if (!dateStr) return '';
+        const parts = dateStr.split('/');
+        if (parts.length !== 3) return dateStr;
+        const day = parseInt(parts[0], 10);
+        const month = parseInt(parts[1], 10);
+        const year = parts[2];
+        if (isNaN(day) || isNaN(month)) return dateStr;
+        const monthNames = [
+          'January', 'February', 'March', 'April', 'May', 'June',
+          'July', 'August', 'September', 'October', 'November', 'December'
+        ];
+        const monthName = monthNames[month - 1] || '';
+        let suffix = 'th';
+        if (day === 1 || day === 21 || day === 31) suffix = 'st';
+        else if (day === 2 || day === 22) suffix = 'nd';
+        else if (day === 3 || day === 23) suffix = 'rd';
+        return `${day}${suffix} ${monthName} ${year}`;
+      }
+
+      // --------------------------------------------------------------
+      // DOM references
+      // --------------------------------------------------------------
+      const campusRadios = document.querySelectorAll('input[name="campus"]');
+      const courseSelect = document.getElementById('courseSelect');
+      const studentIdInput = document.getElementById('studentId');
+      const findBtn = document.getElementById('findBtn');
+      const resultArea = document.getElementById('resultArea');
+
+      let currentCampus = 'Main Campus';
+
+      // --------------------------------------------------------------
+      // Main search logic
+      // --------------------------------------------------------------
+      function findVenue() {
+        const campus = currentCampus;
+        const courseCode = courseSelect.value;
+        const rawId = studentIdInput.value.trim();
+
+        if (!rawId) {
+          showError('Please enter your student ID.');
+          return;
+        }
+
+        const idNumber = Number(rawId);
+        if (isNaN(idNumber) || !Number.isInteger(idNumber)) {
+          showError('Student ID must be a valid number (e.g. 22451234).');
+          return;
+        }
+
+        const matchingRows = rawRows.filter(
+          row => row.campus === campus && row.code === courseCode
+        );
+
+        if (matchingRows.length === 0) {
+          showError(`No exam schedule found for ${courseCode} on ${campus}.`);
+          return;
+        }
+
+        let foundRow = null;
+        for (const row of matchingRows) {
+          const range = parseRange(row.indexRange);
+          if (!range) continue;
+          const [start, end] = range;
+          if (idNumber >= start && idNumber <= end) {
+            foundRow = row;
+            break;
+          }
+        }
+
+        if (!foundRow) {
+          const emptyRow = matchingRows.find(row => !row.indexRange || row.indexRange.trim() === '');
+          if (emptyRow) {
+            displayVenue(emptyRow, false, 'Your ID range is not listed for this course. Venue shown is the main hall for this course.');
+            return;
+          }
+          showError(`Your ID (${rawId}) does not fall within any index range for ${courseCode} on ${campus}.`);
+          return;
+        }
+
+        displayVenue(foundRow, true, null);
+      }
+
+      // --------------------------------------------------------------
+      // Display functions
+      // --------------------------------------------------------------
+      function displayVenue(row, idMatched, warningMessage) {
+        const range = parseRange(row.indexRange);
+        const rangeDisplay = range ? `${range[0]} – ${range[1]}` : 'Not specified';
+        const timeInfo = formatTime(row.time);
+        const formattedDate = formatDate(row.date);
+
+        let timeHtml = '';
+        if (timeInfo.period) {
+          timeHtml = `${escapeHtml(timeInfo.display)} <span class="time-badge ${timeInfo.periodClass}">${timeInfo.period}</span>`;
+        } else {
+          timeHtml = escapeHtml(timeInfo.display);
+        }
+
+        let warningHtml = '';
+        if (warningMessage) {
+          warningHtml = `<div style="background:#fff4e5; border-left:4px solid #e68a00; padding:10px 14px; border-radius:12px; margin-top:14px; font-size:0.9rem; color:#7a4b00;">⚠️ ${warningMessage}</div>`;
+        }
+
+        let directionsHtml = '';
+        const centre = row.examCentre;
+        const hall = row.hall;
+
+        let dir = null;
+        if (hall && hall.includes('J. R. A')) {
+          dir = jraDirections;
+        } else if (hall && hall.includes('School of Communication Studies')) {
+          dir = socDirections;
+        } else if (directionsDB[centre]) {
+          dir = directionsDB[centre];
+        }
+
+        if (dir) {
+          directionsHtml = `
+            <div class="directions-box">
+              <h3><span class="emoji">📍</span> How to find this venue</h3>
+              <div class="dir-item">
+                <div class="dir-label">Examination rooms</div>
+                <div class="dir-text">${escapeHtml(dir.rooms)}</div>
+              </div>
+              <div class="dir-item">
+                <div class="dir-label">Location</div>
+                <div class="dir-text">${escapeHtml(dir.location)}</div>
+              </div>
+              <div class="dir-item">
+                <div class="dir-label">How to find it</div>
+                <div class="dir-text">${escapeHtml(dir.howToFind)}</div>
+              </div>
+              ${dir.important ? `
+              <div class="dir-item">
+                <div class="dir-label">⚠️ Important</div>
+                <div class="dir-text" style="color:#b02a1c; font-weight:500;">${escapeHtml(dir.important)}</div>
+              </div>` : ''}
+              <a class="maps-link" href="${dir.mapsLink}" target="_blank" rel="noopener">🗺️ Open in Google Maps</a>
+            </div>
+          `;
+        }
+
+        resultArea.innerHTML = `
+          <div class="venue-card">
+            <div class="exam-centre">${escapeHtml(row.examCentre)}</div>
+            <h2>${escapeHtml(row.hall)}</h2>
+            <div class="detail-grid">
+              <div class="detail-item">
+                <span class="detail-label">Course</span>
+                <span class="detail-value">${escapeHtml(row.code)}</span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-label">Campus / Batch</span>
+                <span class="detail-value">${escapeHtml(row.campus)}</span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-label">Time</span>
+                <span class="detail-value">${timeHtml}</span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-label">Date</span>
+                <span class="detail-value">${escapeHtml(formattedDate)}</span>
+              </div>
+            </div>
+            <div style="margin-top:16px; border-top:1px dashed #cbd9ec; padding-top:14px;">
+              <div class="detail-item">
+                <span class="detail-label">Index range (your ID falls here)</span>
+                <span class="detail-value" style="font-family:monospace; font-size:1.2rem;">${escapeHtml(rangeDisplay)}</span>
+              </div>
+            </div>
+            <div class="badge">✅ Venue confirmed for your ID</div>
+            ${warningHtml}
+          </div>
+          ${directionsHtml}
+        `;
+      }
+
+      function showError(message) {
+        resultArea.innerHTML = `<div class="error-box">❌ ${escapeHtml(message)}</div>`;
+      }
+
+      function parseRange(rangeStr) {
+        if (!rangeStr || rangeStr.trim() === '') return null;
+        const parts = rangeStr.split('-');
+        if (parts.length !== 2) return null;
+        const start = Number(parts[0].trim());
+        const end = Number(parts[1].trim());
+        if (isNaN(start) || isNaN(end)) return null;
+        return [start, end];
+      }
+
+      function escapeHtml(text) {
+        if (!text) return '';
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
+      }
+
+      // --------------------------------------------------------------
+      // Event listeners
+      // --------------------------------------------------------------
+      campusRadios.forEach(radio => {
+        radio.addEventListener('change', function() {
+          currentCampus = this.value;
+          resultArea.innerHTML = '<div class="result-placeholder">Venue details will appear here</div>';
+          studentIdInput.value = '';
+        });
+      });
+
+      findBtn.addEventListener('click', findVenue);
+
+      studentIdInput.addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          findVenue();
+        }
+      });
+
+      (function init() {
+        currentCampus = 'Main Campus';
+      })();
+
+    })();
+  </script>
+</body>
+</html>
